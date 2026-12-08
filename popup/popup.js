@@ -5,10 +5,11 @@ const DEFAULTS = {
   frame: true,
   appbar: true,
   chatThemes: true,
-  likes: true
+  likes: true,
+  reelsFriends: true
 };
 
-const IDS = ['enabled', 'frame', 'appbar', 'chatThemes', 'likes'];
+const IDS = ['enabled', 'frame', 'appbar', 'chatThemes', 'likes', 'reelsFriends'];
 const stateEl = document.getElementById('state');
 
 function renderState() {

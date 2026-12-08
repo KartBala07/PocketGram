@@ -6,7 +6,7 @@
 
   if (window.top !== window) return;
   const TEST = !!window.__POCKETGRAM_TEST__;
-  try { document.documentElement.dataset.pocketgram = '1.0.0'; } catch (e) {}
+  try { document.documentElement.dataset.pocketgram = '1.1.0'; } catch (e) {}
 
   const DEFAULTS = {
     enabled: true,
@@ -14,6 +14,7 @@
     appbar: true,
     chatThemes: true,
     likes: true,
+    reelsFriends: true,
     customThemes: {}
   };
 
@@ -21,8 +22,8 @@
      wallpapers ("Themes") plus bubble-only "Colors & gradients". */
   const THEMES = [
     { id: 'auto', name: 'Auto', kind: 'wallpaper', bg: 'linear-gradient(135deg,#241b3a,#0f2a3d)', out: '#3797f0' },
-    { id: 'love', name: 'Love', kind: 'wallpaper', bg: 'radial-gradient(120% 90% at 15% 10%,#ff9ab5 0%,transparent 60%),radial-gradient(110% 100% at 90% 90%,#ff3b6b 0%,transparent 65%),linear-gradient(160deg,#5a1230,#2a0716)', out: '#ff3b6b' },
-    { id: 'lollipop', name: 'Lollipop', kind: 'wallpaper', bg: 'radial-gradient(120% 90% at 20% 0%,#ffd1e8 0%,transparent 55%),radial-gradient(100% 100% at 85% 100%,#8a5cff 0%,transparent 60%),linear-gradient(150deg,#ff6fb5,#6d3cff)', out: '#ff2e93' },
+    { id: 'love', name: 'Love', kind: 'wallpaper', bg: 'radial-gradient(120% 90% at 15% 10%,#ff9ab5 0%,transparent 60%),radial-gradient(110% 100% at 90% 90%,#ff3b6b 0%,transparent 65%),linear-gradient(160deg,#5a1230,#2a0716)', out: '#ffb3c8', outText: '#2b0d1a' },
+    { id: 'lollipop', name: 'Lollipop', kind: 'wallpaper', bg: 'radial-gradient(120% 90% at 20% 0%,#ffd1e8 0%,transparent 55%),radial-gradient(100% 100% at 85% 100%,#8a5cff 0%,transparent 60%),linear-gradient(150deg,#ff6fb5,#6d3cff)', out: '#ffb3dd', outText: '#2b0d1a' },
     { id: 'sunset', name: 'Sunset', kind: 'wallpaper', bg: 'linear-gradient(165deg,#ff9a3d 0%,#ff5e62 45%,#7a1f5c 100%)', out: '#ff7a2f' },
     { id: 'ocean', name: 'Ocean', kind: 'wallpaper', bg: 'radial-gradient(110% 80% at 10% 10%,#5ee7ff 0%,transparent 55%),linear-gradient(160deg,#0b4a6f,#041c33 90%)', out: '#1fa8e0' },
     { id: 'aurora', name: 'Aurora', kind: 'wallpaper', bg: 'radial-gradient(90% 80% at 15% 20%,#00ffc8 0%,transparent 55%),radial-gradient(90% 80% at 85% 30%,#7a5cff 0%,transparent 55%),linear-gradient(180deg,#031f2b,#0b0a26)', out: '#2de2b6' },
@@ -60,7 +61,8 @@
     profile: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9.7" r="3.1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.8 18.2c1.1-2.4 3.4-3.7 6.2-3.7s5.1 1.3 6.2 3.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
     heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2S3.8 15.3 3.8 9.6A4.6 4.6 0 0 1 12 6.5a4.6 4.6 0 0 1 8.2 3.1c0 5.7-8.2 10.6-8.2 10.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
     message: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6c0 4.2-3.8 7.6-8.5 7.6-1.1 0-2.2-.2-3.2-.6L4 20l1.5-4.1a7 7 0 0 1-1.5-4.3C4 7.4 7.8 4 12.5 4s8 3.4 8 7.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
-    palette: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0 0 17.6c1.4 0 2.3-1 2.3-2.2 0-.6-.2-1.1-.6-1.6-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.9-1.8h1.5c2 0 3.6-1.6 3.6-3.6C20.2 6.3 16.6 3.2 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8.2" cy="9" r="1.15" fill="currentColor"/><circle cx="12" cy="7.2" r="1.15" fill="currentColor"/><circle cx="15.8" cy="9" r="1.15" fill="currentColor"/><circle cx="8.2" cy="13.2" r="1.15" fill="currentColor"/></svg>'
+    palette: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0 0 17.6c1.4 0 2.3-1 2.3-2.2 0-.6-.2-1.1-.6-1.6-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.9-1.8h1.5c2 0 3.6-1.6 3.6-3.6C20.2 6.3 16.6 3.2 12 3.2Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="8.2" cy="9" r="1.15" fill="currentColor"/><circle cx="12" cy="7.2" r="1.15" fill="currentColor"/><circle cx="15.8" cy="9" r="1.15" fill="currentColor"/><circle cx="8.2" cy="13.2" r="1.15" fill="currentColor"/></svg>',
+    friends: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="16.4" cy="9.8" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.6 19c.6-3.1 2.7-5 5.4-5s4.8 1.9 5.4 5M13.6 18.6c.4-2.2 1.8-3.6 3.7-3.6s3.2 1.3 3.7 3.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'
   };
 
   const state = {
@@ -76,7 +78,13 @@
     peek: null,
     peekTimer: 0,
     built: false,
-    booted: false
+    booted: false,
+    artThemes: [],
+    reelFriends: [],
+    reelCode: '',
+    reelLoading: false,
+    reelAttempted: false,
+    friendsMode: false
   };
 
   const q = (sel, root = document) => root.querySelector(sel);
@@ -85,6 +93,7 @@
   const currentPath = () => (TEST && window.__PG_TEST_ROUTE__) || location.pathname;
   const isThread = () => /^\/direct\/t\//.test(currentPath());
   const isInbox = () => /^\/direct\//.test(currentPath()) && !isThread();
+  const isReels = () => /^\/reels?(\/|$)/.test(currentPath());
 
   function visible(el) {
     if (!el || !el.isConnected) return false;
@@ -149,6 +158,30 @@
     try { s.set(patch); } catch (e) {}
   }
 
+  function localStore() {
+    try {
+      if (window.chrome && chrome.storage && chrome.storage.local) return chrome.storage.local;
+    } catch (e) {}
+    return null;
+  }
+
+  function loadArtThemes() {
+    return new Promise(resolve => {
+      const s = localStore();
+      if (!s) return resolve(Array.isArray(window.__PG_ART_THEMES__) ? window.__PG_ART_THEMES__ : []);
+      try {
+        s.get({ pgArtThemes: [] }, got => resolve(Array.isArray(got && got.pgArtThemes) ? got.pgArtThemes : []));
+      } catch (e) { resolve([]); }
+    });
+  }
+
+  function saveArtThemes(list) {
+    state.artThemes = list;
+    const s = localStore();
+    if (!s) return;
+    try { s.set({ pgArtThemes: list }); } catch (e) {}
+  }
+
   /* ---------------- boot + route ---------------- */
 
   function applySettings() {
@@ -179,9 +212,15 @@
     const p = currentPath();
     const root = document.documentElement;
     const thread = /^\/direct\/t\//.test(p);
+    const reels = /^\/reels?(\/|$)/.test(p);
+    const on = root.classList.contains('pg-on');
+    const reelsUI = on && reels && state.settings.reelsFriends !== false;
+    if (!reelsUI) state.friendsMode = false;
     root.classList.toggle('pg-thread', thread);
     root.classList.toggle('pg-inbox', /^\/direct\//.test(p) && !thread);
     root.classList.toggle('pg-profile', /^\/[A-Za-z0-9._]+\/?$/.test(p) && !RESERVED.has(p.split('/')[1] || ''));
+    root.classList.toggle('pg-reels', reelsUI);
+    root.classList.toggle('pg-friends-mode', reelsUI && state.friendsMode);
     if (!thread) closeThemeSheet();
   }
 
@@ -189,6 +228,9 @@
     if (!document.body || isLoginPage()) return;
     if (state.settings.appbar) buildAppbar();
     buildTabbar();
+    buildReelsBar();
+    buildReplyBar();
+    buildFriendsEmpty();
   }
 
   function buildFrameEdge() {
@@ -311,6 +353,465 @@
     });
   }
 
+  /* ---------------- Reels / Friends ---------------- */
+
+  function buildReelsBar() {
+    if (q('.pg-reels-bar')) return;
+    const el = document.createElement('div');
+    el.className = 'pg-reels-bar';
+    el.innerHTML = `
+      <div class="pg-reels-tabs">
+        <button type="button" class="pg-reels-tab" data-pg-reels="reels">Reels</button>
+        <button type="button" class="pg-reels-tab" data-pg-reels="friends">Friends<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <button type="button" class="pg-reels-cluster" aria-label="Friends who liked this reel"></button>
+      <div class="pg-reels-friends-head">
+        <button type="button" class="pg-reels-back" aria-label="Back to Reels"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <span>With friends</span>
+        <button type="button" class="pg-reels-cluster pg-reels-cluster-head" aria-label="Friends who liked this reel"></button>
+      </div>`;
+    document.body.append(el);
+    el.addEventListener('click', e => {
+      const tab = e.target.closest('[data-pg-reels]');
+      if (tab) {
+        if (tab.dataset.pgReels === 'friends') enterFriendsMode();
+        else exitFriendsMode();
+        return;
+      }
+      if (e.target.closest('.pg-reels-back')) { exitFriendsMode(); return; }
+      if (e.target.closest('.pg-reels-cluster')) enterFriendsMode();
+    });
+  }
+
+  function buildReplyBar() {
+    if (q('.pg-reply-bar')) return;
+    const el = document.createElement('div');
+    el.className = 'pg-reply-bar';
+    el.innerHTML = `
+      <button type="button" class="pg-reply-text"></button>
+      <div class="pg-reply-emojis">
+        <button type="button" data-pg-emoji="😂" aria-label="React with crying laughing">😂</button>
+        <button type="button" data-pg-emoji="😍" aria-label="React with heart eyes">😍</button>
+        <button type="button" data-pg-emoji="😢" aria-label="React with sad face">😢</button>
+        <button type="button" class="pg-reply-send" aria-label="Reply in Direct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-8.5 18-2.3-7.2L3 11.5 21 3Z" fill="currentColor"/></svg></button>
+      </div>`;
+    document.body.append(el);
+    el.addEventListener('click', e => {
+      const emoji = e.target.closest('[data-pg-emoji]');
+      if (emoji) { replyToFirst(emoji.dataset.pgEmoji); return; }
+      if (e.target.closest('.pg-reply-text,.pg-reply-send')) replyToFirst('');
+    });
+  }
+
+  function buildFriendsEmpty() {
+    if (q('.pg-friends-empty')) return;
+    const el = document.createElement('div');
+    el.className = 'pg-friends-empty';
+    el.innerHTML = `
+      <span class="pg-friends-empty-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="16.5" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 19c.6-3.1 2.8-5 5.5-5s4.9 1.9 5.5 5M13.6 19c.4-2.4 1.9-3.8 3.9-3.8 1.9 0 3.3 1.3 3.8 3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </span>
+      <b class="pg-friends-empty-title">No friend likes yet</b>
+      <span class="pg-friends-empty-copy">Friends who liked this reel will show up here. Keep browsing Reels — the Friends tab fills as you go.</span>
+      <div class="pg-friends-empty-actions">
+        <button type="button" class="pg-friends-back">Back to Reels</button>
+        <button type="button" class="pg-friends-next">Find a friend-liked reel</button>
+      </div>`;
+    document.body.append(el);
+    el.addEventListener('click', e => {
+      if (e.target.closest('.pg-friends-back')) exitFriendsMode();
+      if (e.target.closest('.pg-friends-next')) openNextFriendReel();
+    });
+  }
+
+  function enterFriendsMode() {
+    if (!isReels()) return;
+    state.friendsMode = true;
+    document.documentElement.classList.add('pg-friends-mode');
+    renderFriendsUI();
+    analyzeReel();
+  }
+
+  function exitFriendsMode() {
+    state.friendsMode = false;
+    document.documentElement.classList.remove('pg-friends-mode');
+    renderFriendsUI();
+  }
+
+  function renderReelClusters() {
+    const friends = state.reelFriends.slice(0, 3);
+    qa('.pg-reels-cluster').forEach(cluster => {
+      cluster.textContent = '';
+      if (!friends.length) {
+        cluster.classList.add('pg-cluster-empty');
+        cluster.innerHTML = ICON.friends;
+        cluster.setAttribute('aria-label', state.reelLoading ? 'Looking for friends' : 'Friends who liked this reel');
+        return;
+      }
+      cluster.classList.remove('pg-cluster-empty');
+      friends.forEach(f => {
+        const span = document.createElement('span');
+        span.className = 'pg-cluster-avatar';
+        if (f.avatar) {
+          const img = document.createElement('img');
+          img.src = f.avatar;
+          img.alt = '';
+          img.referrerPolicy = 'no-referrer';
+          img.onerror = () => {
+            img.remove();
+            span.textContent = (f.username || '?')[0].toUpperCase();
+            span.style.background = gradientFor(f.username || '?');
+          };
+          span.append(img);
+        } else {
+          span.textContent = (f.username || '?')[0].toUpperCase();
+          span.style.background = gradientFor(f.username || '?');
+        }
+        cluster.append(span);
+      });
+      if (state.reelFriends.length > 3) {
+        const more = document.createElement('span');
+        more.className = 'pg-cluster-avatar pg-cluster-more';
+        more.textContent = '+' + (state.reelFriends.length - 3);
+        cluster.append(more);
+      }
+      cluster.title = state.reelFriends.map(f => '@' + f.username).join(', ');
+    });
+  }
+
+  function updateReplyBar() {
+    const bar = q('.pg-reply-bar');
+    if (!bar) return;
+    const friend = state.reelFriends[0];
+    const label = bar.querySelector('.pg-reply-text');
+    if (!label) return;
+    label.textContent = '';
+    if (!friend) {
+      label.textContent = 'No friend likes on this reel';
+      bar.classList.add('pg-reply-empty');
+      return;
+    }
+    bar.classList.remove('pg-reply-empty');
+    label.append(document.createTextNode('Reply to '));
+    const b = document.createElement('b');
+    b.textContent = displayName(friend);
+    label.append(b, document.createTextNode("'s Like…"));
+  }
+
+  function displayName(friend) {
+    if (!friend) return '';
+    const full = (friend.name || '').trim();
+    return full ? full.split(/\s+/)[0] : friend.username;
+  }
+
+  function renderFriendsUI() {
+    const root = document.documentElement;
+    const active = isReels() && state.friendsMode;
+    root.classList.toggle('pg-friends-mode', active);
+
+    const bar = q('.pg-reels-bar');
+    if (bar) {
+      bar.classList.toggle('pg-friends', active);
+      qa('.pg-reels-tab', bar).forEach(tab => {
+        const isFriends = tab.dataset.pgReels === 'friends';
+        tab.classList.toggle('pg-active', isFriends === active);
+      });
+    }
+
+    renderReelClusters();
+    updateReplyBar();
+
+    const empty = q('.pg-friends-empty');
+    if (empty) {
+      const show = active && !state.reelLoading && !state.reelFriends.length;
+      empty.classList.toggle('pg-show', show);
+      const title = empty.querySelector('.pg-friends-empty-title');
+      if (title) title.textContent = state.reelLoading ? 'Looking for friends…' : 'No friend likes yet';
+    }
+  }
+
+  function replyToFirst(emoji) {
+    const friend = state.reelFriends[0];
+    if (!friend) { toast('No friend likes on this reel yet'); return; }
+    const url = state.reelCode ? `https://www.instagram.com/reel/${state.reelCode}/` : '';
+    const text = [emoji, url].filter(Boolean).join(' ');
+    openDMWith(friend, text);
+  }
+
+  async function openDMWith(friend, text) {
+    if (TEST) { toast(`Would open DM with @${friend.username}`); return; }
+    let threadId = '';
+    try { threadId = await findThreadId(friend.username); } catch (e) {}
+    try {
+      if (threadId) {
+        sessionStorage.setItem('pgDmPrefill', JSON.stringify({ text, ts: Date.now() }));
+        location.assign(`/direct/t/${threadId}/`);
+        return;
+      }
+    } catch (e) {}
+    try { await navigator.clipboard.writeText(text); } catch (e) {}
+    toast(`Opening DMs — send to @${friend.username}`);
+    location.assign('/direct/inbox/');
+  }
+
+  async function findThreadId(username) {
+    const res = await fetch('/api/v1/direct_v2/inbox/?limit=20', {
+      credentials: 'include',
+      headers: { 'x-ig-app-id': '936619743392459' }
+    });
+    if (!res.ok) throw new Error('inbox');
+    const json = await res.json();
+    const threads = (json && json.inbox && json.inbox.threads) || [];
+    const hit = threads.find(t => (t.users || []).some(u => u.username === username));
+    return hit ? hit.thread_id : '';
+  }
+
+  async function openNextFriendReel() {
+    const list = await loadFriendsFeed();
+    const next = list.find(x => x.code && x.code !== state.reelCode);
+    if (!next) { toast('No friend-liked reels cached yet'); return; }
+    try { sessionStorage.setItem('pgFriendsMode', '1'); } catch (e) {}
+    location.assign(`/reels/${next.code}/`);
+  }
+
+  function currentReelCode() {
+    if (TEST && window.__PG_TEST_REEL_CODE__) return window.__PG_TEST_REEL_CODE__;
+    const m = currentPath().match(/^\/reels?\/([^/]+)/);
+    if (m && m[1] !== 'audio') return decodeURIComponent(m[1]);
+    const link = qa('a[href*="/reel/"]').find(a => visible(a));
+    if (link) {
+      const mm = (link.getAttribute('href') || '').match(/\/reel\/([^/]+)/);
+      if (mm) return mm[1];
+    }
+    return '';
+  }
+
+  async function analyzeReel() {
+    if (!isReels()) return;
+    const code = currentReelCode();
+    if (!code) {
+      state.reelCode = '';
+      state.reelFriends = [];
+      state.reelLoading = false;
+      renderFriendsUI();
+      return;
+    }
+    if (code === state.reelCode && (state.reelLoading || state.reelFriends.length || state.reelAttempted)) {
+      renderFriendsUI();
+      return;
+    }
+    state.reelCode = code;
+    state.reelFriends = [];
+    state.reelLoading = true;
+    state.reelAttempted = false;
+    renderFriendsUI();
+
+    if (TEST) {
+      state.reelFriends = Array.isArray(window.__PG_REEL_FRIENDS__) ? window.__PG_REEL_FRIENDS__.slice(0, 8) : [];
+      state.reelLoading = false;
+      state.reelAttempted = true;
+      renderFriendsUI();
+      return;
+    }
+
+    resolveFriendsForReel(code)
+      .then(friends => {
+        if (state.reelCode !== code) return;
+        state.reelFriends = friends;
+        state.reelLoading = false;
+        state.reelAttempted = true;
+        if (friends.length) cacheFriendsFeed(code, friends);
+        renderFriendsUI();
+      })
+      .catch(() => {
+        if (state.reelCode !== code) return;
+        state.reelFriends = [];
+        state.reelLoading = false;
+        state.reelAttempted = true;
+        renderFriendsUI();
+      });
+  }
+
+  async function resolveFriendsForReel(code) {
+    const cache = readJson('pgReelFriendsCache', {});
+    const hit = cache[code];
+    if (hit && Date.now() - hit.t < 864e5) return hit.friends || [];
+
+    const following = await getFollowing();
+    if (!following.size) return [];
+    const likers = await getReelLikers(code);
+    const friends = [];
+    const seen = new Set();
+    likers.forEach(u => {
+      const key = (u.username || '').toLowerCase();
+      if (!key || seen.has(key)) return;
+      const f = following.get(key);
+      if (!f) return;
+      seen.add(key);
+      friends.push({ username: f.username, name: f.name || u.full_name || f.username, avatar: f.avatar || u.avatar || '' });
+    });
+    cache[code] = { t: Date.now(), friends };
+    const keys = Object.keys(cache);
+    if (keys.length > 120) keys.slice(0, keys.length - 120).forEach(k => delete cache[k]);
+    writeJson('pgReelFriendsCache', cache);
+    return friends;
+  }
+
+  let followingPromise = null;
+  async function getFollowing() {
+    const cached = readJson('pgFollowing', null);
+    if (cached && Date.now() - cached.t < 432e5 && cached.users) {
+      return new Map(cached.users.map(u => [u.username.toLowerCase(), u]));
+    }
+    if (followingPromise) return followingPromise;
+    followingPromise = (async () => {
+      const id = myUserId();
+      if (!id) return new Map();
+      const users = [];
+      let url = `/api/v1/friendships/${id}/following/?count=200`;
+      for (let page = 0; page < 3 && url; page++) {
+        const res = await fetch(url, { credentials: 'include', headers: { 'x-ig-app-id': '936619743392459' } });
+        if (!res.ok) break;
+        const json = await res.json();
+        (json.users || []).forEach(u => users.push({
+          username: u.username,
+          name: u.full_name || u.username,
+          avatar: u.profile_pic_url || ''
+        }));
+        const next = json.next_max_id;
+        url = next ? `/api/v1/friendships/${id}/following/?count=200&max_id=${encodeURIComponent(next)}` : '';
+      }
+      if (users.length) writeJson('pgFollowing', { t: Date.now(), users });
+      return new Map(users.map(u => [u.username.toLowerCase(), u]));
+    })().catch(() => new Map()).finally(() => { followingPromise = null; });
+    return followingPromise;
+  }
+
+  function myUserId() {
+    try {
+      const m = document.cookie.match(/(?:^|;\s*)ds_user_id=(\d+)/);
+      return m ? m[1] : '';
+    } catch (e) { return ''; }
+  }
+
+  async function getReelLikers(code) {
+    const pk = findMediaPk(code);
+    if (!pk) throw new Error('No media id');
+    const res = await fetch(`/api/v1/media/${pk}/likers/?count=50`, {
+      credentials: 'include',
+      headers: { 'x-ig-app-id': '936619743392459' }
+    });
+    if (!res.ok) throw new Error('likers ' + res.status);
+    const json = await res.json();
+    return (json.users || []).map(u => ({
+      username: u.username,
+      full_name: u.full_name || '',
+      avatar: u.profile_pic_url || ''
+    }));
+  }
+
+  function findMediaPk(code) {
+    const scripts = qa('script[type="application/json"]');
+    for (const s of scripts) {
+      const text = s.textContent || '';
+      if (!text || text.length > 4e6 || !text.includes(code)) continue;
+      try {
+        const json = JSON.parse(text);
+        const pk = walkForPk(json, code, 0);
+        if (pk) return pk;
+      } catch (e) {}
+      const i = text.indexOf(`"code":"${code}"`);
+      if (i >= 0) {
+        const around = text.slice(Math.max(0, i - 4000), i + 4000);
+        const m = around.match(/"pk":"(\d{5,})"/);
+        if (m) return m[1];
+      }
+    }
+    const html = document.documentElement.innerHTML;
+    const i = html.indexOf(`"code":"${code}"`);
+    if (i >= 0) {
+      const m = html.slice(Math.max(0, i - 4000), i + 4000).match(/"pk":"(\d{5,})"/);
+      if (m) return m[1];
+    }
+    return '';
+  }
+
+  function walkForPk(obj, code, depth) {
+    if (!obj || depth > 28 || typeof obj !== 'object') return '';
+    if (obj.code === code && (obj.pk || obj.id)) return String(obj.pk || obj.id);
+    for (const v of Object.values(obj)) {
+      const hit = walkForPk(v, code, depth + 1);
+      if (hit) return hit;
+    }
+    return '';
+  }
+
+  function readJson(key, fallback) {
+    try {
+      const raw = sessionStorage.getItem(key);
+      if (!raw) return fallback;
+      return JSON.parse(raw);
+    } catch (e) { return fallback; }
+  }
+
+  function writeJson(key, value) {
+    try { sessionStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+
+  async function loadFriendsFeed() {
+    const s = localStore();
+    if (!s) return [];
+    return new Promise(resolve => {
+      try {
+        s.get({ pgFriendsFeed: [] }, got => resolve(Array.isArray(got && got.pgFriendsFeed) ? got.pgFriendsFeed : []));
+      } catch (e) { resolve([]); }
+    });
+  }
+
+  function cacheFriendsFeed(code, friends) {
+    const s = localStore();
+    if (!s) return;
+    try {
+      s.get({ pgFriendsFeed: [] }, got => {
+        const list = Array.isArray(got && got.pgFriendsFeed) ? got.pgFriendsFeed.slice() : [];
+        const entry = {
+          code,
+          ts: Date.now(),
+          friends: friends.slice(0, 3).map(f => ({ username: f.username, name: f.name, avatar: f.avatar }))
+        };
+        const idx = list.findIndex(x => x.code === code);
+        if (idx >= 0) list[idx] = entry;
+        else list.unshift(entry);
+        s.set({ pgFriendsFeed: list.slice(0, 50) });
+      });
+    } catch (e) {}
+  }
+
+  function prefillPendingDM(composer) {
+    if (TEST) return;
+    let data = null;
+    try {
+      const raw = sessionStorage.getItem('pgDmPrefill');
+      if (!raw) return;
+      data = JSON.parse(raw);
+      sessionStorage.removeItem('pgDmPrefill');
+    } catch (e) { return; }
+    if (!data || !data.text || Date.now() - (data.ts || 0) > 90000) return;
+    setTimeout(() => {
+      try {
+        composer.focus();
+        if (!composer.textContent.trim()) {
+          document.execCommand('insertText', false, data.text);
+        }
+        if (!composer.textContent.trim()) {
+          composer.textContent = data.text;
+          composer.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: data.text }));
+        }
+        toast('Reply ready — press Send');
+      } catch (e) {}
+    }, 700);
+  }
+
   function go(href) {
     if (!href) return;
     if (TEST) { window.__PG_LAST_NAV__ = href; return; }
@@ -341,7 +842,7 @@
           const r = el.getBoundingClientRect();
           if (r.width >= 50 && r.width <= 400 && r.height >= 240 &&
               el.querySelectorAll('a[href]').length >= 4 &&
-              !el.querySelector('main,article')) {
+              !el.querySelector('article') && !el.contains(q('main'))) {
             el.classList.add('pg-hide');
             break;
           }
@@ -357,7 +858,7 @@
         const r = p.getBoundingClientRect();
         if (r.width >= 180 && r.width <= 440 && r.height >= 100 &&
             p.querySelectorAll('button').length >= 1 &&
-            !p.querySelector('article,main')) {
+            !p.querySelector('article') && !p.contains(q('main'))) {
           p.classList.add('pg-hide');
           break;
         }
@@ -368,6 +869,23 @@
     qa('footer').forEach(f => {
       if (!f.closest('article') && f.getBoundingClientRect().width > 520) f.classList.add('pg-hide');
     });
+
+    // Reels comment sidebar → mobile keeps comments in a sheet
+    if (isReels()) {
+      qa('h1,h2,h3,div,span').forEach(el => {
+        if (el.children.length || !/^Comments$/i.test((el.textContent || '').trim())) return;
+        let p = el;
+        for (let i = 0; i < 6 && p && p !== document.body; i++, p = p.parentElement) {
+          if (p.tagName === 'MAIN' || p.contains(q('main'))) break;
+          const r = p.getBoundingClientRect();
+          if (r.width >= 240 && r.width <= 520 && r.height >= 240 &&
+              !p.querySelector('video')) {
+            p.classList.add('pg-hide');
+            break;
+          }
+        }
+      });
+    }
 
     // Story trays get the mobile ring treatment
     const storyAnchors = qa('a[href^="/stories/"]');
@@ -709,18 +1227,29 @@
     return m ? m[1] : '';
   }
 
+  function themeById(id) {
+    if (THEME_MAP.has(id)) return THEME_MAP.get(id);
+    return state.artThemes.find(t => t.id === id) || null;
+  }
+
   function themeFor(id) {
     const custom = state.settings.customThemes && state.settings.customThemes[id];
-    if (custom && THEME_MAP.has(custom)) {
-      return { ...THEME_MAP.get(custom), auto: false };
+    const selected = custom ? themeById(custom) : null;
+    if (selected) {
+      return { ...selected, auto: false };
     }
     const pool = THEMES.filter(t => t.kind === 'wallpaper' && t.id !== 'auto');
     return { ...pool[hash(id || 'thread') % pool.length], auto: true };
   }
 
+  function themeBackground(theme) {
+    if (theme.image) return `url("${theme.image}") center/cover no-repeat`;
+    return theme.bg || 'transparent';
+  }
+
   function applyThemeVars(panel, theme) {
     if (!panel) return;
-    panel.style.setProperty('--pg-chat-bg', theme.bg || 'transparent');
+    panel.style.setProperty('--pg-chat-bg', themeBackground(theme));
     panel.style.setProperty('--pg-chat-out', theme.out);
     panel.style.setProperty('--pg-chat-out-text', theme.outText || '#fff');
     panel.style.setProperty('--pg-chat-in', theme.inBg || 'rgba(38,38,38,.92)');
@@ -759,6 +1288,7 @@
     if (!isThread()) return;
     const composer = qa('div[contenteditable="true"][role="textbox"], textarea[placeholder], div[role="textbox"]').find(visible);
     if (!composer) return;
+    prefillPendingDM(composer);
 
     // Hide the desktop inbox column so the thread fills the phone.
     qa('a[href^="/direct/t/"]').forEach(a => {
@@ -846,7 +1376,7 @@
 
   function updateThemeButton(theme) {
     if (!themeBtn) return;
-    themeBtn.style.setProperty('--pg-btn-grad', theme.bg || theme.out);
+    themeBtn.style.setProperty('--pg-btn-grad', theme.image ? `url("${theme.image}") center/cover` : (theme.bg || theme.out));
     themeBtn.title = `${theme.name} chat theme`;
   }
 
@@ -870,8 +1400,21 @@
       sheet.setAttribute('aria-label', 'Chat theme');
       document.body.append(sheet);
       sheet.addEventListener('click', e => {
+        const remove = e.target.closest('[data-pg-art-remove]');
+        if (remove) {
+          e.preventDefault();
+          e.stopPropagation();
+          removeArtTheme(remove.dataset.pgArtRemove);
+          return;
+        }
+        if (e.target.closest('[data-pg-import]')) { e.preventDefault(); openArtPicker(); return; }
         const card = e.target.closest('[data-pg-theme]');
-        if (card) selectTheme(sheet.dataset.pgThread || threadId(), card.dataset.pgTheme);
+        if (card) openThemePreview(card.dataset.pgTheme);
+      });
+      sheet.addEventListener('keydown', e => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const card = e.target.closest('.pg-art-card[data-pg-theme]');
+        if (card) { e.preventDefault(); openThemePreview(card.dataset.pgTheme); }
       });
     }
     renderThemeSheet(sheet, id);
@@ -896,7 +1439,56 @@
     sheet.append(grip, head);
 
     renderThemeSection(sheet, 'Themes', THEMES.filter(t => t.id === 'auto' || t.kind === 'wallpaper'), current);
+    renderYourThemes(sheet, current);
     renderThemeSection(sheet, 'Colors & gradients', THEMES.filter(t => t.kind === 'color'), current);
+  }
+
+  function renderYourThemes(sheet, current) {
+    const section = document.createElement('section');
+    section.className = 'pg-theme-section';
+    const h = document.createElement('h3');
+    h.className = 'pg-theme-section-title';
+    h.textContent = 'Your themes';
+    section.append(h);
+    const grid = document.createElement('div');
+    grid.className = 'pg-theme-grid';
+    state.artThemes.forEach(t => {
+      const card = document.createElement('div');
+      card.className = 'pg-theme-card pg-art-card' + (t.id === current ? ' pg-selected' : '');
+      card.dataset.pgTheme = t.id;
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      const preview = document.createElement('span');
+      preview.className = 'pg-theme-preview pg-art-preview';
+      preview.style.backgroundImage = `url("${t.image}")`;
+      preview.innerHTML = '<i class="pg-prev-in"></i><i class="pg-prev-out"></i>';
+      const name = document.createElement('span');
+      name.className = 'pg-theme-name';
+      name.textContent = t.name;
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'pg-art-remove';
+      remove.dataset.pgArtRemove = t.id;
+      remove.setAttribute('aria-label', `Remove ${t.name}`);
+      remove.textContent = '×';
+      card.append(preview, name, remove);
+      grid.append(card);
+    });
+
+    const imp = document.createElement('button');
+    imp.type = 'button';
+    imp.className = 'pg-theme-card pg-import-card';
+    imp.dataset.pgImport = '1';
+    const preview = document.createElement('span');
+    preview.className = 'pg-theme-preview pg-import-preview';
+    preview.textContent = '+';
+    const name = document.createElement('span');
+    name.className = 'pg-theme-name';
+    name.textContent = 'Import art';
+    imp.append(preview, name);
+    grid.append(imp);
+    section.append(grid);
+    sheet.append(section);
   }
 
   function renderThemeSection(sheet, label, list, current) {
@@ -929,7 +1521,7 @@
   }
 
   function selectTheme(id, themeId) {
-    const theme = THEME_MAP.get(themeId) || THEME_MAP.get('auto');
+    const theme = themeById(themeId) || THEME_MAP.get('auto');
     const customThemes = { ...(state.settings.customThemes || {}) };
     if (themeId === 'auto') delete customThemes[id];
     else customThemes[id] = themeId;
@@ -940,6 +1532,191 @@
     updateThemeButton(themeFor(id));
     closeThemeSheet();
     toast(`${theme.name} theme applied`);
+  }
+
+  let previewEl = null;
+
+  function closeThemePreview() {
+    if (previewEl) previewEl.classList.remove('pg-show');
+  }
+
+  function openThemePreview(themeId) {
+    const theme = themeById(themeId) || THEME_MAP.get('auto');
+    const id = (q('.pg-theme-sheet') && q('.pg-theme-sheet').dataset.pgThread) || threadId();
+
+    if (!previewEl) {
+      previewEl = document.createElement('div');
+      previewEl.className = 'pg-preview-screen';
+      previewEl.setAttribute('role', 'dialog');
+      previewEl.setAttribute('aria-label', 'Chat theme preview');
+      document.body.append(previewEl);
+      previewEl.addEventListener('click', e => {
+        if (e.target.closest('.pg-preview-cancel')) { closeThemePreview(); return; }
+        if (e.target.closest('.pg-preview-apply')) {
+          selectTheme(previewEl.dataset.pgThread || threadId(), previewEl.dataset.pgTheme);
+          closeThemePreview();
+        }
+      });
+    }
+
+    previewEl.dataset.pgThread = id;
+    previewEl.dataset.pgTheme = themeId;
+    previewEl.textContent = '';
+
+    if (theme.image) {
+      previewEl.style.background = `linear-gradient(rgba(0,0,0,.10),rgba(0,0,0,.10)), url("${theme.image}") center/cover no-repeat`;
+    } else if (theme.plain) {
+      previewEl.style.background = 'var(--pg-bg)';
+    } else {
+      previewEl.style.background = theme.bg || 'var(--pg-bg)';
+    }
+
+    const grip = document.createElement('div');
+    grip.className = 'pg-sheet-grip pg-preview-grip';
+    const title = document.createElement('h2');
+    title.className = 'pg-preview-title';
+    title.textContent = 'Previewing ' + theme.name;
+
+    const chat = document.createElement('div');
+    chat.className = 'pg-preview-chat';
+    const outStyle = `background:${theme.out};color:${theme.outText || '#fff'}`;
+    const inStyle = `background:${theme.inBg || 'rgba(16,16,18,.92)'};color:${theme.inText || '#fff'}`;
+    const lines = [
+      ['out', 'Every theme creates a unique experience.'],
+      ['out', "You'll see the messages you send in this color."],
+      ['time', '2:00 PM'],
+      ['in', 'And the messages you receive from other people in this color.'],
+      ['out', 'Tap Apply to choose this theme or Cancel to preview others.']
+    ];
+    lines.forEach(([kind, text]) => {
+      if (kind === 'time') {
+        const t = document.createElement('div');
+        t.className = 'pg-preview-time';
+        t.textContent = text;
+        chat.append(t);
+        return;
+      }
+      const b = document.createElement('div');
+      b.className = `pg-preview-bubble pg-preview-${kind}`;
+      b.style.cssText = kind === 'out' ? outStyle : inStyle;
+      b.textContent = text;
+      chat.append(b);
+    });
+
+    const actions = document.createElement('div');
+    actions.className = 'pg-preview-actions';
+    const cancel = document.createElement('button');
+    cancel.type = 'button';
+    cancel.className = 'pg-preview-cancel';
+    cancel.textContent = 'Cancel';
+    const apply = document.createElement('button');
+    apply.type = 'button';
+    apply.className = 'pg-preview-apply';
+    apply.textContent = 'Apply';
+    apply.style.background = theme.out;
+    apply.style.color = theme.outText || '#fff';
+    actions.append(cancel, apply);
+
+    previewEl.append(grip, title, chat, actions);
+    previewEl.classList.add('pg-show');
+  }
+
+  let artInput = null;
+
+  function openArtPicker() {
+    if (!artInput) {
+      artInput = document.createElement('input');
+      artInput.type = 'file';
+      artInput.accept = 'image/*';
+      artInput.className = 'pg-hidden-file';
+      document.body.append(artInput);
+      artInput.addEventListener('change', async () => {
+        const file = artInput.files && artInput.files[0];
+        artInput.value = '';
+        if (file) await handleArtFile(file);
+      });
+    }
+    artInput.click();
+  }
+
+  function readFileAsDataURL(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ''));
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function compressArt(dataUrl) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        const max = 1400;
+        const scale = Math.min(1, max / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return reject(new Error('No canvas'));
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = reject;
+      img.src = dataUrl;
+    });
+  }
+
+  async function handleArtFile(file) {
+    if (!file.type || !file.type.startsWith('image/')) { toast('Pick an image file'); return; }
+    try {
+      const raw = await readFileAsDataURL(file);
+      const image = await compressArt(raw);
+      const base = file.name.replace(/\.[^.]+$/, '').trim() || 'My theme';
+      const theme = {
+        id: `art:${Date.now()}`,
+        name: base.slice(0, 26),
+        kind: 'wallpaper',
+        image,
+        out: '#f6b6d2',
+        outText: '#241018',
+        inBg: 'rgba(16,16,18,.94)',
+        inText: '#fff'
+      };
+      saveArtThemes([...state.artThemes, theme]);
+      const sheet = q('.pg-theme-sheet');
+      if (sheet) {
+        renderThemeSheet(sheet, sheet.dataset.pgThread || threadId());
+        sheet.classList.add('pg-open');
+        ensureScrim().classList.add('pg-show');
+      }
+      openThemePreview(theme.id);
+      toast('Artwork added');
+    } catch (e) {
+      toast("Couldn't read that image");
+    }
+  }
+
+  function removeArtTheme(id) {
+    const theme = state.artThemes.find(t => t.id === id);
+    if (!theme) return;
+    saveArtThemes(state.artThemes.filter(t => t.id !== id));
+    const custom = { ...(state.settings.customThemes || {}) };
+    let changed = false;
+    Object.keys(custom).forEach(k => {
+      if (custom[k] === id) { delete custom[k]; changed = true; }
+    });
+    if (changed) {
+      state.settings = { ...state.settings, customThemes: custom };
+      saveSettings({ customThemes: custom });
+      const panel = q('.pg-thread-panel');
+      if (panel) applyThemeVars(panel, themeFor(threadId()));
+    }
+    const sheet = q('.pg-theme-sheet');
+    if (sheet) renderThemeSheet(sheet, sheet.dataset.pgThread || threadId());
+    toast('Theme removed');
   }
 
   function closeThemeSheet() {
@@ -985,6 +1762,10 @@
     applyRouteClasses();
     updateTabs();
     hideDesktopChrome();
+    if (isReels() && state.settings.reelsFriends !== false) {
+      renderFriendsUI();
+      analyzeReel();
+    }
     if (state.settings.likes) enhanceFeed();
     if (state.settings.chatThemes) { enhanceDM(); enhanceInbox(); }
     enhanceSheets();
@@ -1035,16 +1816,28 @@
 
     document.documentElement.classList.add('pg-on');
     state.settings = await loadSettings();
+    state.artThemes = await loadArtThemes();
     if (TEST && window.__PG_TEST_THEME__ && isThread()) {
       const id = threadId();
       const wanted = window.__PG_TEST_THEME__;
       if (wanted === 'auto') delete state.settings.customThemes[id];
       else state.settings.customThemes[id] = wanted;
     }
+    try {
+      if (sessionStorage.getItem('pgFriendsMode') === '1') {
+        state.friendsMode = true;
+        sessionStorage.removeItem('pgFriendsMode');
+      }
+    } catch (e) {}
+    if (TEST && window.__PG_FRIENDS_START__ && isReels()) state.friendsMode = true;
     applySettings();
     observe();
     patchHistory();
     scheduleScan();
+
+    if (TEST && window.__PG_PREVIEW_THEME__ && isThread()) {
+      setTimeout(() => openThemePreview(window.__PG_PREVIEW_THEME__), 900);
+    }
 
     if (TEST && window.__PG_OPEN_THEME__) {
       setTimeout(() => { if (isThread()) openThemeSheet(threadId()); }, 700);

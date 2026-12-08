@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PocketGram harness — Reels</title>
+<script>
+  window.__POCKETGRAM_TEST__ = true;
+  window.__PG_TEST_ROUTE__ = '/reels/REEL123/';
+  window.__PG_TEST_REEL_CODE__ = 'REEL123';
+  window.__PG_FRIENDS_START__ = location.search.includes('friends');
+  const avatar = (bg, skin, shirt) => "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96'><rect width='96' height='96' fill='" + bg + "'/><circle cx='48' cy='37' r='17' fill='" + skin + "'/><path d='M12 92c3-22 18-30 36-30s33 8 36 30' fill='" + shirt + "'/></svg>";
+  window.__PG_REEL_FRIENDS__ = [
+    { username: 'kristine.park', name: 'Kristine Park', avatar: avatar('%23ff5f6d', '%23ffe0c2', '%238a5cff') },
+    { username: 'maya.codes', name: 'Maya Chen', avatar: avatar('%2300c2a8', '%23ffe0c2', '%230b6e99') },
+    { username: 'liam.builds', name: 'Liam Ortiz', avatar: avatar('%23ffd200', '%23ffe0c2', '%23fc4a1a') },
+    { username: 'nina', name: 'Nina Alvarez', avatar: avatar('%23f953c6', '%23ffe0c2', '%235b3cc4') }
+  ];
+  const __saved = {};
+  const __local = {};
+  window.chrome = {
+    storage: {
+      sync: {
+        get(defaults, cb) { cb(Object.assign({}, defaults, __saved)); },
+        set(patch) { Object.assign(__saved, patch); }
+      },
+      local: {
+        get(defaults, cb) { cb(Object.assign({}, defaults, __local)); },
+        set(patch) { Object.assign(__local, patch); }
+      },
+      onChanged: { addListener() {} }
+    }
+  };
+</script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: hidden; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .shell { display: flex; height: 100vh; }
+
+  .rail { width: 245px; padding: 26px 12px 20px 20px; border-right: 1px solid #1c1c1f; flex: none; }
+  .rail .logo { font-family: "Snell Roundhand", "Brush Script MT", cursive; font-size: 30px; padding: 4px 12px 26px; }
+  .rail a { display: flex; align-items: center; gap: 14px; color: #f5f5f5; text-decoration: none; font-size: 15px; padding: 11px 12px; border-radius: 10px; }
+  .rail a.active { font-weight: 700; background: #161619; }
+  .rail a svg { width: 24px; height: 24px; }
+  .rail a.me img { width: 26px; height: 26px; border-radius: 50%; }
+
+  .reels-main { flex: 1; min-width: 0; height: 100vh; display: flex; background: #000; }
+  .stage { position: relative; flex: 1; min-width: 0; height: 100%; background: #000; overflow: hidden; }
+  .video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  .video svg { width: 100%; height: 100%; display: block; }
+  .top-title { position: absolute; top: 18px; left: 18px; font-size: 18px; font-weight: 700; opacity: .9; }
+  .rail-actions { position: absolute; right: 14px; bottom: 118px; display: flex; flex-direction: column; align-items: center; gap: 19px; z-index: 2; }
+  .rail-actions .act { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: #fff; }
+  .rail-actions svg { width: 27px; height: 27px; filter: drop-shadow(0 1px 4px rgba(0,0,0,.5)); }
+  .rail-actions .more { letter-spacing: 2px; font-size: 16px; }
+  .reel-meta { position: absolute; left: 14px; right: 74px; bottom: 18px; z-index: 2; }
+  .reel-user { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+  .reel-user .av { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg,#ff9a3d,#ff3b6b); box-shadow: 0 0 0 2px #000, 0 0 0 3px #ff3b6b; }
+  .reel-user .follow { border: 1px solid rgba(255,255,255,.5); border-radius: 7px; padding: 3px 8px; font-size: 11px; font-weight: 600; }
+  .reel-user .more { margin-left: auto; letter-spacing: 2px; color: #ddd; }
+  .reel-caption { margin-top: 9px; font-size: 12.5px; line-height: 1.4; color: #f0f0f2; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+  .reel-audio { margin-top: 8px; font-size: 11.5px; color: rgba(255,255,255,.75); display: flex; align-items: center; gap: 6px; }
+
+  .comments { width: 360px; flex: none; border-left: 1px solid #1e1e22; background: #000; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+  .comments h2 { margin: 0; font-size: 15px; }
+  .comment { display: flex; gap: 9px; font-size: 12px; line-height: 1.4; color: #ddd; }
+  .comment .a { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg,#43cea2,#185a9d); flex: none; }
+  .comment b { color: #fff; }
+  .composer { margin-top: auto; border: 1px solid #2a2a30; border-radius: 999px; height: 38px; display: flex; align-items: center; padding: 0 14px; color: #8e8e96; font-size: 12px; }
+</style>
+<link rel="stylesheet" href="../src/mobile.css">
+</head>
+<body>
+<div class="shell">
+  <div class="rail" role="navigation" aria-label="Primary">
+    <div class="logo">Instagram</div>
+    <a href="/" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3V11Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Home</a>
+    <a href="/explore/" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7"/></svg>Search</a>
+    <a href="/reels/" class="active" aria-label="Reels"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor"/></svg>Reels</a>
+    <a href="/direct/inbox/" aria-label="Messages"><svg viewBox="0 0 24 24"><path d="M21 11.5C21 16 17 19.5 12.5 19.5c-1 0-2-.2-2.9-.5L4 20l1.4-4A7.6 7.6 0 0 1 4 11.5C4 7 8 3.5 12.5 3.5S21 7 21 11.5Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Messages</a>
+    <a href="/bala/" aria-label="Profile" class="me"><img alt="bala's profile picture" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><rect width='64' height='64' fill='%237a5cff'/><circle cx='32' cy='25' r='11' fill='%23ffd6c2'/><path d='M10 60c2-14 11-20 22-20s20 6 22 20' fill='%23ff9a3d'/></svg>">Profile</a>
+  </div>
+
+  <main class="reels-main" role="main">
+    <div class="stage">
+      <div class="top-title">Reels</div>
+      <div class="video">
+        <svg viewBox="0 0 720 1200" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#6ab7f2"/>
+              <stop offset=".55" stop-color="#b8d9f0"/>
+              <stop offset="1" stop-color="#e8d6c2"/>
+            </linearGradient>
+            <linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#1b2c3e"/>
+              <stop offset="1" stop-color="#0b1219"/>
+            </linearGradient>
+          </defs>
+          <rect width="720" height="1200" fill="url(#sky)"/>
+          <rect x="180" y="180" width="360" height="220" rx="10" fill="#ffffff" opacity=".55"/>
+          <rect x="255" y="205" width="210" height="120" rx="6" fill="none" stroke="#c85532" stroke-width="9"/>
+          <path d="M285 325c0 40 33 72 75 72s75-32 75-72" fill="none" stroke="#ffffff" stroke-width="5" opacity=".9"/>
+          <path d="M300 330c4 50 26 100 60 130M420 330c-4 50-26 100-60 130M330 340c4 44 14 80 30 110M390 340c-4 44-14 80-30 110" stroke="#ffffff" stroke-width="3" opacity=".65" fill="none"/>
+          <ellipse cx="360" cy="380" rx="112" ry="18" fill="#e2622d"/>
+          <path d="M0 680c140-40 250-80 360-40s260 120 360 70v490H0Z" fill="#c7b299" opacity=".75"/>
+          <circle cx="455" cy="610" r="54" fill="#4a2f25"/>
+          <path d="M390 640c26-26 60-30 88-8l-22 28-66-20Z" fill="#5a3a2d"/>
+          <path d="M340 700c40-50 130-60 190-18l-20 60H350Z" fill="url(#shirt)" opacity=".95"/>
+          <path d="M520 790c30-20 60-20 90 10l-20 60H500Z" fill="#d89a6a"/>
+          <circle cx="310" cy="1000" r="70" fill="#a86b3c"/>
+          <path d="M240 1080c20-60 80-80 140-50l-20 170H230Z" fill="#1a1a1d"/>
+          <path d="M430 1130c30-20 80-20 120 10l-20 60H420Z" fill="#111" opacity=".8"/>
+          <text x="36" y="1160" fill="#fff" opacity=".55" font-family="Helvetica" font-size="18">REEL123</text>
+        </svg>
+      </div>
+      <div class="rail-actions">
+        <div class="act">
+          <svg viewBox="0 0 24 24"><path d="M12 20S3.8 15.3 3.8 9.6A4.6 4.6 0 0 1 12 6.5a4.6 4.6 0 0 1 8.2 3.1c0 5.7-8.2 10.4-8.2 10.4Z" fill="none" stroke="#fff" stroke-width="1.8"/></svg>
+          <span>90k</span>
+        </div>
+        <div class="act">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5C21 16 17 19.5 12.5 19.5c-1 0-2-.2-2.9-.5L4 20l1.4-4A7.6 7.6 0 0 1 4 11.5C4 7 8 3.5 12.5 3.5S21 7 21 11.5Z" fill="none" stroke="#fff" stroke-width="1.8"/></svg>
+          <span>702</span>
+        </div>
+        <div class="act">
+          <svg viewBox="0 0 24 24"><path d="m21 3-8.5 18-2.3-7.2L3 11.5 21 3Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span>1.2k</span>
+        </div>
+        <div class="act more">•••</div>
+      </div>
+      <div class="reel-meta">
+        <div class="reel-user">
+          <span class="av"></span>
+          okay_kalden_459
+          <span class="follow">Follow</span>
+          <span class="more">•••</span>
+        </div>
+        <div class="reel-caption">Taking flight in all week long.</div>
+        <div class="reel-audio">♫ original audio · okay_kalden_459</div>
+      </div>
+    </div>
+
+    <aside class="comments">
+      <h2>Comments</h2>
+      <div class="comment"><span class="a"></span><div><b>kristine.park</b> this is unreal</div></div>
+      <div class="comment"><span class="a" style="background:linear-gradient(135deg,#ffd200,#fc4a1a)"></span><div><b>maya.codes</b> the angle 😮‍💨</div></div>
+      <div class="comment"><span class="a" style="background:linear-gradient(135deg,#f953c6,#b91d73)"></span><div><b>nina</b> adding this to the list</div></div>
+      <div class="composer">Add a comment...</div>
+    </aside>
+  </main>
+</div>
+
+<script src="../src/content.js"></script>
+</body>
+</html>

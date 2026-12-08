@@ -8,11 +8,16 @@
   window.__POCKETGRAM_TEST__ = true;
   window.__PG_TEST_ROUTE__ = '/';
   const __saved = {};
+  const __local = {};
   window.chrome = {
     storage: {
       sync: {
         get(defaults, cb) { cb(Object.assign({}, defaults, __saved)); },
         set(patch) { Object.assign(__saved, patch); }
+      },
+      local: {
+        get(defaults, cb) { cb(Object.assign({}, defaults, __local)); },
+        set(patch) { Object.assign(__local, patch); }
       },
       onChanged: { addListener() {} }
     }

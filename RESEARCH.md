@@ -52,6 +52,42 @@ That is the main gap this extension closes.
    PocketGram keys off ARIA roles, link shapes, geometry, and visible text, and
    always degrades to the normal desktop UI if a selector misses.
 
+## Addendum — Reels Friends + theme preview screens (v1.1)
+
+Two more mobile-only surfaces were added after the first pass:
+
+**Reels / Friends.** Instagram began testing a two-tab Reels header — **Reels**
+and **Friends** — plus a top-right cluster of friend profile pictures. Tapping
+the cluster switches to a **"With friends"** stream containing reels your
+friends liked. Inside that stream, tapping a friend's avatar shows whether they
+liked the reel and offers a reply bar ("Reply to Kristine's Like…") with text
+and emoji reactions.
+
+- The feed itself is server-generated from friends' likes. Instagram's web
+  client exposes no equivalent endpoint, so a web extension cannot reproduce
+  unseen friend-liked reels. PocketGram therefore computes friend likes for the
+  reel actually open (likers ∩ following), caches them, and builds a local
+  friend-liked queue as the user browses.
+- Replies are routed to the friend's existing DM thread with the reel link
+  prefilled. Nothing is sent automatically.
+
+**Theme preview.** The app's theme picker does not apply instantly: it opens a
+full-screen preview ("Previewing Olivia Rodrigo") showing sample outgoing and
+incoming bubbles, a timestamp, and **Cancel / Apply**. Themes with custom
+wallpapers sit beside **Colors & Gradients**, which changes bubbles only.
+Artist-collab themes (Olivia Rodrigo, etc.) use licensed artwork that is not in
+the web client. PocketGram recreates the preview flow and provides a local
+**Import art** slot for artwork the user owns; it does not ship Meta's assets.
+
+Additional sources:
+
+- Lifehacker — *Instagram Reels Is Now Broadcasting Your Likes to Your Friends*:
+  <https://lifehacker.com/tech/instagram-is-making-it-easier-to-see-which-reels-your-friends-liked>
+  (top-right bar, "With friends" feed of friend-liked reels).
+- News Round The Clock — *Instagram Reels Now Shares Your Likes with Friends*:
+  <https://newsroundtheclock.com/instagram-reels-now-shares-your-likes-with-friends/>
+  (tap a profile picture to see their like and reply; text/emoji below the bar).
+
 ## Sources
 
 - Instagram Help Center — *Choose a theme for your chat on Instagram*:

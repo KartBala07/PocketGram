@@ -9,12 +9,54 @@
   window.__PG_TEST_ROUTE__ = '/direct/t/17895632109876543/';
   window.__PG_OPEN_THEME__ = location.search.includes('themes');
   window.__PG_TEST_THEME__ = new URLSearchParams(location.search).get('theme') || '';
+  window.__PG_PREVIEW_THEME__ = new URLSearchParams(location.search).get('preview') || '';
   const __saved = {};
+  const __local = {};
+  if (new URLSearchParams(location.search).has('art')) {
+    const artSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#d98aa8"/><stop offset=".55" stop-color="#c97d9b"/><stop offset="1" stop-color="#5f7f4a"/>
+        </linearGradient>
+        <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" result="n"/><feColorMatrix in="n" type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".12"/></feComponentTransfer><feBlend in="SourceGraphic" in2="n" mode="multiply"/></filter>
+      </defs>
+      <rect width="600" height="900" fill="url(#bg)"/>
+      <g filter="url(#grain)" opacity=".5"><rect width="600" height="900" fill="#e7a8bf"/></g>
+      <path d="M310 900c-10-160-8-300 0-430 8-130-18-230-44-300h96c18 90 22 210 20 320-2 140 2 260 12 410Z" fill="#7b4a36"/>
+      <path d="M300 400c-60-50-130-60-190-40 70-70 150-80 220-30Z" fill="#6c8f4f"/>
+      <path d="M340 360c70-60 140-70 210-40-70-80-170-70-230-10Z" fill="#587a45"/>
+      <path d="M0 720c80-40 140-20 190 10 40 24 80 26 120 5 60-30 130-40 290 25v140H0Z" fill="#5f7f4a"/>
+      <g stroke="#f3a8c2" stroke-width="4" fill="none" opacity=".8">
+        <path d="M80 260c0-20 28-22 28 0 0 18-28 32-28 32s-28-14-28-32c0-22 28-20 28 0"/>
+        <path d="M470 180c0-20 28-22 28 0 0 18-28 32-28 32s-28-14-28-32c0-22 28-20 28 0"/>
+        <path d="M160 600c0-16 22-18 22 0 0 14-22 26-22 26s-22-12-22-26c0-18 22-16 22 0"/>
+      </g>
+      <g fill="#f7c6d7">
+        <circle cx="120" cy="760" r="18"/><circle cx="150" cy="780" r="14"/><circle cx="100" cy="790" r="12"/>
+        <circle cx="520" cy="810" r="16"/><circle cx="548" cy="792" r="12"/><circle cx="500" cy="795" r="11"/>
+      </g>
+      <g fill="#8fb3e8"><circle cx="440" cy="840" r="9"/><circle cx="458" cy="850" r="7"/><circle cx="430" cy="854" r="7"/></g>
+    </svg>`;
+    __local.pgArtThemes = [{
+      id: 'art:olivia',
+      name: 'Olivia Rodrigo',
+      kind: 'wallpaper',
+      image: 'data:image/svg+xml;utf8,' + encodeURIComponent(artSvg),
+      out: '#f6b6d2',
+      outText: '#241018',
+      inBg: 'rgba(16,16,18,.94)',
+      inText: '#fff'
+    }];
+  }
   window.chrome = {
     storage: {
       sync: {
         get(defaults, cb) { cb(Object.assign({}, defaults, __saved)); },
         set(patch) { Object.assign(__saved, patch); }
+      },
+      local: {
+        get(defaults, cb) { cb(Object.assign({}, defaults, __local)); },
+        set(patch) { Object.assign(__local, patch); }
       },
       onChanged: { addListener() {} }
     }

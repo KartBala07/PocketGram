@@ -2,13 +2,18 @@
 
 **Mobile Instagram, on your desktop.** A Manifest V3 Chrome extension that turns
 `instagram.com` into a phone-style app: a narrow mobile column, bottom tab bar,
-per-chat wallpapers, and liked-by profile chips.
+per-chat wallpapers with previews, liked-by profile chips, and a Reels
+**Reels / Friends** mode.
 
 Not affiliated with Instagram or Meta.
 
 ![Home feed](docs/home.png)
 
 ![DM with a chat theme](docs/dm-love.png)
+
+![Chat theme preview](docs/theme-preview-art.png)
+
+![Reels Friends](docs/reels-friends.png)
 
 ## What it does
 
@@ -20,6 +25,9 @@ Not affiliated with Instagram or Meta.
 | Story rings | Restyles the existing story tray into mobile rings |
 | Per-chat wallpapers + bubble colors | A theme picker in every DM, seeded automatically per conversation |
 | Likes show people's profiles | Avatar stack on every post; hover/tap a liker for a mini profile card; likes dialog becomes a bottom sheet |
+| Reels / Friends tabs | A top tab switcher on Reels: normal Reels feed, or a Friends view with avatar cluster, friend-liked attribution, and reply bar |
+| Theme preview before applying | Full-screen "Previewing …" screen with sample sent/received bubbles and Cancel / Apply |
+| Artist / custom themes | Import your own artwork; it is stored locally and previewed with its own sent/received bubble colors |
 
 ## Install (Chrome / Brave / Edge)
 
@@ -64,6 +72,42 @@ Profile data comes from Instagram's own same-origin web endpoint
 to a third-party server. Results are cached in `sessionStorage` for 24 hours.
 If the request is blocked or rate-limited, the chips fall back to gradient
 initials — no broken UI.
+
+## Reels / Friends
+
+On `/reels/` PocketGram adds the mobile two-tab header: **Reels** and **Friends**
+with the friend avatar cluster on the right.
+
+- **Reels** keeps Instagram's normal feed.
+- **Friends** switches into an immersive view: back arrow + "With friends", the
+  friend avatars who liked the current reel, and a reply bar:
+  `Reply to Kristine's Like…` with 😂 😍 😢 and a send button.
+- Tapping the reply bar or an emoji finds the DM thread with that friend, opens
+  it, prefills the reel link/reaction, and leaves it for you to press Send.
+- The avatar cluster and friend attribution are built from the reel's likers
+  intersected with the accounts you follow. Results are cached for 24 hours.
+- **Limit:** Instagram's web client has no endpoint for "all reels a friend
+  liked", so the Friends tab works on reels you actually open. It caches a
+  friend-liked queue as you browse; it cannot clone Instagram's server-generated
+  feed for reels you have never seen.
+
+## Theme previews and imported artwork
+
+Choosing any theme now opens a full-screen preview — wallpaper, sample outgoing
+and incoming bubbles, timestamp, and **Cancel / Apply** — before anything is
+saved to the thread.
+
+The mobile app also has artist-collab themes. Meta does not expose that artwork
+to the web, and this project does not copy it. Instead:
+
+1. Open the theme sheet → **Your themes** → **Import art**.
+2. Pick an image you own.
+3. It is compressed locally (max 1400 px JPEG), previewed with the same sample
+   conversation, and applied when you press **Apply**.
+4. Imported art lives in `chrome.storage.local`; the `×` on a card removes it.
+
+The demo screenshot uses an original placeholder illustration, not Meta's
+Olivia Rodrigo artwork.
 
 ## How it is built
 
