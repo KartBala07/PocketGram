@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PocketGram</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><rect x="9" y="4" width="30" height="40" rx="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M20 11h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M24 30.5s-6.4-3.8-6.4-8.1a3.6 3.6 0 0 1 6.4-2.4 3.6 3.6 0 0 1 6.4 2.4c0 4.3-6.4 8.1-6.4 8.1Z" fill="currentColor"/></svg>
+      </span>
+      <div class="brand-copy">
+        <h1>PocketGram</h1>
+        <p>Mobile Instagram, on your desktop.</p>
+      </div>
+    </div>
+    <span class="state" id="state"><i></i><span>Active</span></span>
+  </header>
+
+  <main>
+    <section class="group">
+      <div class="row master">
+        <div class="row-copy">
+          <strong>Use PocketGram</strong>
+          <span>Turn the phone shell on or off.</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="enabled" aria-label="Use PocketGram">
+          <span class="track"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2>Layout</h2>
+      <div class="row">
+        <div class="row-copy">
+          <strong>Narrow column</strong>
+          <span>Center the app in a 430px mobile column.</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="frame" aria-label="Narrow column">
+          <span class="track"></span>
+        </label>
+      </div>
+      <div class="row">
+        <div class="row-copy">
+          <strong>Instagram top bar</strong>
+          <span>Script logo, notifications, messages.</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="appbar" aria-label="Instagram top bar">
+          <span class="track"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2>Mobile extras</h2>
+      <div class="row">
+        <div class="row-copy">
+          <strong>Chat wallpapers</strong>
+          <span>A theme for every DM, with colored bubbles.</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="chatThemes" aria-label="Chat wallpapers">
+          <span class="track"></span>
+        </label>
+      </div>
+      <div class="row">
+        <div class="row-copy">
+          <strong>Liked-by profiles</strong>
+          <span>Avatar stacks + hover cards on every post.</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="likes" aria-label="Liked-by profiles">
+          <span class="track"></span>
+        </label>
+      </div>
+    </section>
+
+    <p class="tip"><b>Tip:</b> open any chat and tap the palette button in the corner to change that conversation's wallpaper.</p>
+
+    <button class="cta" id="open" type="button">
+      Open Instagram
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <footer>
+      <span>v1.0.0</span>
+      <span>Not affiliated with Instagram</span>
+    </footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

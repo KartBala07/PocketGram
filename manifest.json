@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "PocketGram — Mobile Instagram for Desktop",
+  "short_name": "PocketGram",
+  "version": "1.0.0",
+  "description": "Turns desktop Instagram into a phone-style app: bottom tabs, chat wallpapers for every DM, and liked-by profile chips.",
+  "minimum_chrome_version": "105",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.instagram.com/*", "https://instagram.com/*"],
+  "action": {
+    "default_title": "PocketGram",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*", "https://instagram.com/*"],
+      "css": ["src/mobile.css"],
+      "js": ["src/content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}

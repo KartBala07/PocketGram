@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PocketGram harness — home</title>
+<script>
+  window.__POCKETGRAM_TEST__ = true;
+  window.__PG_TEST_ROUTE__ = '/';
+  const __saved = {};
+  window.chrome = {
+    storage: {
+      sync: {
+        get(defaults, cb) { cb(Object.assign({}, defaults, __saved)); },
+        set(patch) { Object.assign(__saved, patch); }
+      },
+      onChanged: { addListener() {} }
+    }
+  };
+</script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #000; color: #f5f5f5; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+  }
+  .app { display: flex; align-items: flex-start; min-height: 100vh; }
+
+  .rail {
+    position: sticky; top: 0;
+    width: 245px; height: 100vh;
+    padding: 26px 12px 20px 20px;
+    border-right: 1px solid #1c1c1f;
+    display: flex; flex-direction: column;
+    flex: none;
+  }
+  .rail .logo {
+    font-family: "Snell Roundhand", "Brush Script MT", cursive;
+    font-size: 30px; padding: 4px 12px 26px;
+  }
+  .rail a {
+    display: flex; align-items: center; gap: 14px;
+    color: #f5f5f5; text-decoration: none;
+    font-size: 15px; padding: 12px; border-radius: 10px;
+    margin-bottom: 2px;
+  }
+  .rail a:hover { background: #1a1a1d; }
+  .rail a svg { width: 24px; height: 24px; flex: none; }
+  .rail a.active { font-weight: 700; }
+  .rail .spacer { flex: 1; }
+  .rail-me img { width: 26px; height: 26px; border-radius: 50%; }
+  .rail-me { margin-top: 8px; }
+
+  main.feedcol {
+    width: 640px;
+    max-width: 640px;
+    padding: 18px 0 60px;
+    margin: 0 auto;
+    flex: none;
+  }
+
+  .stories {
+    display: flex; gap: 16px;
+    padding: 12px 16px 18px;
+    border: 1px solid #1f1f23;
+    border-radius: 12px;
+    margin: 0 0 18px;
+    overflow: hidden;
+  }
+  .story { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 68px; }
+  .story .ring {
+    width: 62px; height: 62px; border-radius: 50%;
+    padding: 3px;
+    background: conic-gradient(from 200deg, #ffd600, #ff3b6b, #a63bff, #ffd600);
+  }
+  .story .ring img, .story .ring .ph {
+    width: 100%; height: 100%; border-radius: 50%; display: block;
+    border: 2px solid #000; object-fit: cover;
+    background: linear-gradient(135deg, #5b3cc4, #ff7a59);
+  }
+  .story span { font-size: 11px; color: #c7c7cf; max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  article.post {
+    border: 1px solid #1f1f23;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    background: #000;
+  }
+  .post-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+  .post-head .avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: linear-gradient(135deg, #ff9a3d, #ff3b6b);
+    box-shadow: 0 0 0 2px #000, 0 0 0 3.5px #ff3b6b;
+  }
+  .post-head b { font-size: 13.5px; }
+  .post-head .time { color: #8e8e96; font-size: 12px; }
+  .post-head .more { margin-left: auto; color: #aaa; letter-spacing: 2px; }
+  .photo { width: 100%; aspect-ratio: 1 / 1; display: block; background: #111; }
+  .photo svg { width: 100%; height: 100%; display: block; }
+  .actions { display: flex; align-items: center; gap: 14px; padding: 11px 14px 4px; }
+  .actions svg { width: 25px; height: 25px; }
+  .actions .save { margin-left: auto; }
+  .likes-row { padding: 6px 14px 2px; font-size: 13px; line-height: 1.4; }
+  .like-text a { color: #f5f5f5; font-weight: 600; text-decoration: none; }
+  .caption { padding: 6px 14px 4px; font-size: 13.5px; line-height: 1.45; }
+  .caption b { font-weight: 700; margin-right: 4px; }
+  .comments { padding: 4px 14px 14px; color: #8e8e96; font-size: 12.5px; }
+
+  aside.suggest {
+    width: 320px; padding: 28px 20px; flex: none;
+  }
+  aside.suggest h3 { margin: 0 0 14px; font-size: 14px; color: #b0b0b8; font-weight: 600; }
+  .sug { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+  .sug .a { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #3bb6ff, #7a5cff); }
+  .sug .n { flex: 1; }
+  .sug b { display: block; font-size: 12.5px; }
+  .sug span { color: #8e8e96; font-size: 11px; }
+  .sug button { background: none; border: 0; color: #3797f0; font-weight: 700; font-size: 12px; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+<link rel="stylesheet" href="../src/mobile.css">
+</head>
+<body>
+<div class="app">
+  <div class="rail" role="navigation" aria-label="Primary">
+    <div class="logo">Instagram</div>
+    <a href="/" class="active" aria-label="Home">
+      <svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3V11Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+      Home
+    </a>
+    <a href="/explore/" aria-label="Search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7"/></svg>
+      Search
+    </a>
+    <a href="/explore/" aria-label="Explore">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" fill="currentColor"/></svg>
+      Explore
+    </a>
+    <a href="/reels/" aria-label="Reels">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor"/></svg>
+      Reels
+    </a>
+    <a href="/direct/inbox/" aria-label="Messages">
+      <svg viewBox="0 0 24 24"><path d="M21 11.5C21 16 17 19.5 12.5 19.5c-1 0-2-.2-2.9-.5L4 20l1.4-4A7.6 7.6 0 0 1 4 11.5C4 7 8 3.5 12.5 3.5S21 7 21 11.5Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+      Messages
+    </a>
+    <a href="/accounts/activity/" aria-label="Notifications">
+      <svg viewBox="0 0 24 24"><path d="M12 20s-8-4.6-8-10a4.4 4.4 0 0 1 8-2.7A4.4 4.4 0 0 1 20 10c0 5.4-8 10-8 10Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+      Notifications
+    </a>
+    <a href="/create/select/" aria-label="Create">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.7"/></svg>
+      Create
+    </a>
+    <a href="/bala/" class="rail-me" aria-label="Profile">
+      <img alt="bala's profile picture" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><rect width='64' height='64' fill='%237a5cff'/><circle cx='32' cy='25' r='11' fill='%23ffd6c2'/><path d='M10 60c2-14 11-20 22-20s20 6 22 20' fill='%23ff9a3d'/></svg>">
+      Profile
+    </a>
+    <div class="spacer"></div>
+    <a href="/threads/" aria-label="Threads">
+      <svg viewBox="0 0 24 24"><path d="M12 21c5 0 8.5-3.4 8.5-9S17 3 12 3 3.5 6.4 3.5 12c0 2.2.7 4 1.9 5.4L4 21l4-1.3c1.2.9 2.6 1.3 4 1.3Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+      Threads
+    </a>
+  </div>
+
+  <main class="feedcol" role="main">
+    <div class="stories" aria-label="Stories">
+      <a class="story" href="/stories/maya.codes/123/"><span class="ring"><span class="ph"></span></span><span>maya.codes</span></a>
+      <a class="story" href="/stories/liam.builds/124/"><span class="ring"><span class="ph" style="background:linear-gradient(135deg,#00c2a8,#0b6e99)"></span></span><span>liam.builds</span></a>
+      <a class="story" href="/stories/nina/125/"><span class="ring"><span class="ph" style="background:linear-gradient(135deg,#ffd200,#fc4a1a)"></span></span><span>nina</span></a>
+      <a class="story" href="/stories/sam/126/"><span class="ring"><span class="ph" style="background:linear-gradient(135deg,#f953c6,#b91d73)"></span></span><span>sam</span></a>
+    </div>
+
+    <article class="post">
+      <div class="post-head">
+        <span class="avatar"></span>
+        <b>maya.codes</b>
+        <span class="time">· 2h</span>
+        <span class="more">•••</span>
+      </div>
+      <div class="photo">
+        <svg viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#24124d"/>
+              <stop offset=".52" stop-color="#ff5f6d"/>
+              <stop offset=".8" stop-color="#ffb13b"/>
+              <stop offset="1" stop-color="#ffe08a"/>
+            </linearGradient>
+            <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2b1a4a"/>
+              <stop offset="1" stop-color="#08060f"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="800" fill="url(#sky)"/>
+          <circle cx="560" cy="300" r="86" fill="#fff2b8" opacity=".92"/>
+          <path d="M0 520h800v280H0Z" fill="url(#sea)"/>
+          <path d="M0 520h800" stroke="#ffd9a0" stroke-opacity=".35" stroke-width="2"/>
+          <path d="M560 470c-22 14-22 42 0 50 22-8 22-36 0-50Z" fill="#ffe08a" opacity=".5"/>
+          <path d="M170 470c-26 16-26 48 0 58 26-10 26-42 0-58Z" fill="#ffc46b" opacity=".35"/>
+          <path d="M0 690c120-36 210-20 300 6s180 30 300-10 160-28 200-14v128H0Z" fill="#050409"/>
+          <path d="M0 740c130-26 210-8 320 14s190 22 300-8 140-16 180-6v60H0Z" fill="#0b0814"/>
+        </svg>
+      </div>
+      <div class="actions">
+        <svg viewBox="0 0 24 24"><path d="M12 20S3.8 15.3 3.8 9.6A4.6 4.6 0 0 1 12 6.5a4.6 4.6 0 0 1 8.2 3.1c0 5.7-8.2 10.4-8.2 10.4Z" fill="none" stroke="#f5f5f5" stroke-width="1.8"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M21 11.5C21 16 17 19.5 12.5 19.5c-1 0-2-.2-2.9-.5L4 20l1.4-4A7.6 7.6 0 0 1 4 11.5C4 7 8 3.5 12.5 3.5S21 7 21 11.5Z" fill="none" stroke="#f5f5f5" stroke-width="1.8"/></svg>
+        <svg viewBox="0 0 24 24"><path d="m21 3-8.5 18-2.3-7.2L3 11.5 21 3Z" fill="none" stroke="#f5f5f5" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="save" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.2L6 21V3Z" fill="none" stroke="#f5f5f5" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="likes-row">
+        <span class="like-text">Liked by <a href="/alex.rivera/">alex.rivera</a>, <a href="/maya.codes/">maya.codes</a>, <a href="/liam.builds/">liam.builds</a> and <a href="/p/ABC123/liked_by/">8 others</a></span>
+      </div>
+      <div class="caption"><b>maya.codes</b> Golden hour at the pier. Shot on the new 35mm.</div>
+      <div class="comments">View all 42 comments</div>
+    </article>
+
+    <article class="post">
+      <div class="post-head">
+        <span class="avatar" style="background:linear-gradient(135deg,#00c2a8,#0b6e99)"></span>
+        <b>liam.builds</b>
+        <span class="time">· 5h</span>
+        <span class="more">•••</span>
+      </div>
+      <div class="photo">
+        <svg viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#031f2b"/>
+              <stop offset=".55" stop-color="#0b6e99"/>
+              <stop offset="1" stop-color="#00ffc8"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="800" fill="url(#g2)"/>
+          <circle cx="250" cy="250" r="140" fill="none" stroke="#b6fff2" stroke-opacity=".55" stroke-width="2"/>
+          <circle cx="250" cy="250" r="200" fill="none" stroke="#b6fff2" stroke-opacity=".32" stroke-width="2"/>
+          <circle cx="250" cy="250" r="260" fill="none" stroke="#b6fff2" stroke-opacity=".18" stroke-width="2"/>
+          <path d="M0 660 260 470l180 140 140-90 220 160v120H0Z" fill="#031018" opacity=".8"/>
+          <text x="560" y="690" fill="#d8fff8" font-family="Helvetica" font-size="42" opacity=".8">35.2° N</text>
+        </svg>
+      </div>
+      <div class="actions">
+        <svg viewBox="0 0 24 24"><path d="M12 20S3.8 15.3 3.8 9.6A4.6 4.6 0 0 1 12 6.5a4.6 4.6 0 0 1 8.2 3.1c0 5.7-8.2 10.4-8.2 10.4Z" fill="none" stroke="#f5f5f5" stroke-width="1.8"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M21 11.5C21 16 17 19.5 12.5 19.5c-1 0-2-.2-2.9-.5L4 20l1.4-4A7.6 7.6 0 0 1 4 11.5C4 7 8 3.5 12.5 3.5S21 7 21 11.5Z" fill="none" stroke="#f5f5f5" stroke-width="1.8"/></svg>
+        <svg viewBox="0 0 24 24"><path d="m21 3-8.5 18-2.3-7.2L3 11.5 21 3Z" fill="none" stroke="#f5f5f5" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <svg class="save" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.2L6 21V3Z" fill="none" stroke="#f5f5f5" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="likes-row">
+        <span class="like-text">Liked by <a href="/nina/">nina</a> and <a href="/p/DEF456/liked_by/">214 others</a></span>
+      </div>
+      <div class="caption"><b>liam.builds</b> Site visit #12. Concrete finally cured.</div>
+      <div class="comments">View all 18 comments</div>
+    </article>
+  </main>
+
+  <aside class="suggest">
+    <h3>Suggested for you</h3>
+    <div class="sug"><span class="a"></span><span class="n"><b>studio.north</b><span>Followed by maya + 4 more</span></span><button>Follow</button></div>
+    <div class="sug"><span class="a" style="background:linear-gradient(135deg,#ffd200,#fc4a1a)"></span><span class="n"><b>on.film</b><span>Suggested for you</span></span><button>Follow</button></div>
+    <div class="sug"><span class="a" style="background:linear-gradient(135deg,#43cea2,#185a9d)"></span><span class="n"><b>coastline</b><span>Followed by liam</span></span><button>Follow</button></div>
+  </aside>
+</div>
+
+<script src="../src/content.js"></script>
+<script>
+  setTimeout(() => {
+    if (location.search.includes('peek')) {
+      const chip = document.querySelector('.pg-liker');
+      if (chip) chip.dispatchEvent(new MouseEvent('mouseenter', { bubbles: false }));
+    }
+  }, 900);
+</script>
+</body>
+</html>
